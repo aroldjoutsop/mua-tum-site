@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUA-TUM, livraison de colis</title>
+<meta name="claude:search" content="Site de présentation en 3D de MUA-TUM, deux apps mobiles de livraison de colis, une pour les clients et une pour les livreurs. En faisant défiler la page, un colis en carton réaliste tourne, deux téléphones montrent les apps, un livreur à moto suit une route jusqu'à l'arrivée, puis viennent ce qu'on peut envoyer, devenir livreur et les questions fréquentes. Style site vitrine animé, scrollytelling, vert clair, blanc et noir.">
+<meta name="description" content="MUA-TUM, l'app qui envoie vos colis de votre porte à la sienne, et l'app MUA-TUM Pro pour les livreurs. Lancement prévu en février 2027.">
+<meta name="theme-color" content="#90C162">
+<link rel="icon" href="img/symbole.png" type="image/png">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading no-anim">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="img/logo-blanc.png" alt="" class="loader-logo">
+  <div class="loader-bar"><i id="loaderBar"></i></div>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#accueil" aria-label="MUA-TUM, retour en haut">
+    <img class="logo-w" src="img/logo-blanc.png" alt="MUA-TUM">
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#apps">Les apps</a>
+    <a href="#etapes">Comment ça marche</a>
+    <a href="#trajet">Le trajet</a>
+    <a href="#devenir-livreur">Devenir livreur</a>
+    <a href="#faq">Questions</a>
+  </nav>
+  <div class="top-end">
+    <span class="top-icons" aria-hidden="true"><img src="img/icone-client.png" alt=""><img src="img/icone-pro.png" alt=""></span>
+    <a class="cta" href="#lancement"><span class="dot"></span>Lancement · fév. 2027</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#apps">Les apps</a><a href="#etapes">Comment ça marche</a><a href="#trajet">Le trajet</a><a href="#envoyer">Ce qu'on envoie</a><a href="#devenir-livreur">Devenir livreur</a><a href="#faq">Questions</a>
+  </nav>
+  <p>Lancement de MUA-TUM et MUA-TUM Pro en février 2027</p>
+</div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+  <!-- 1. Accueil -->
+  <section class="s-hero" id="accueil">
+    <div class="sticky">
+      <div class="hero-bg"></div>
+      <p class="ghost" aria-hidden="true">MUA-TUM</p>
+      <h1 class="hero-title"><span class="w1" id="w1">Sans</span><span class="w2" id="w2">détour</span></h1>
+      <p class="side side-l" id="sideL"><b>Dites où il va</b><span>On s'occupe du reste</span></p>
+      <p class="side side-r" id="sideR"><b>Suivez-le</b><span>En direct sur la carte</span></p>
+      <div class="hero-rider" id="heroRider" data-rider="right"></div>
+      <div class="sheet" id="sheet">
+        <div class="sheet-in">
+          <div class="mini">
+            <img src="img/icone-client.png" alt="">
+            <p><b>Vos colis</b><span>en quelques touches</span></p>
+          </div>
+          <div class="sheet-mid">
+            <a class="btn btn-ink" href="#apps">Découvrir les apps <span aria-hidden="true">→</span></a>
+            <p>De votre porte à la sienne, livré par des livreurs identifiés.</p>
+          </div>
+          <div class="stat">
+            <b>Fév. 2027</b>
+            <span>Lancement des apps</span>
+            <div class="faces"><img src="img/cliente.jpg" alt=""><img src="img/livreur-app.jpg" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Promesse -->
+  <section class="s-mani" id="manifeste">
+    <div class="sticky">
+      <div class="mani-in">
+        <p class="label">Notre promesse</p>
+        <p class="mani-text" id="maniText">Envoyer un colis devrait être aussi simple qu'envoyer un message. Vous dites où il va, un livreur vient le chercher, et vous le suivez jusqu'à ce qu'il arrive.</p>
+        <a class="btn btn-ink" href="#etapes">Comment ça marche <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Les deux apps -->
+  <section class="s-feat" id="apps">
+    <div class="sticky">
+      <div class="feat-head" id="featHead">
+        <p class="label light">Deux apps, un seul trajet</p>
+        <h2>Une app pour envoyer.<br>Une app pour livrer.</h2>
+      </div>
+      <div class="apps" id="apps2">
+        <div class="app app-client">
+          <img src="img/icone-client.png" alt="Icône de l'app MUA-TUM">
+          <div><b>MUA-TUM</b><span>Pour envoyer et suivre vos colis</span></div>
+          <ul><li>Envoi en quelques touches</li><li>Prix affiché d'avance</li><li>Suivi en direct sur la carte</li></ul>
+        </div>
+        <div class="app app-pro">
+          <img src="img/icone-pro.png" alt="Icône de l'app MUA-TUM Pro">
+          <div><b>MUA-TUM Pro</b><span>Pour les livreurs</span></div>
+          <ul><li>Des courses près de vous</li><li>Le trajet jusqu'à la porte</li><li>Vos courses du jour en un coup d'œil</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Étapes -->
+  <section class="s-steps" id="etapes">
+    <div class="sticky">
+      <div class="reveal" id="reveal">
+        <img src="img/livreur-app.jpg" alt="Livreur souriant sur son scooter, qui regarde une course sur son téléphone" id="revealImg" width="1344" height="896">
+        <div class="reveal-shade" id="revealShade"></div>
+      </div>
+      <div class="reveal-chip" id="revealChip" aria-hidden="true"><img src="img/icone-pro.png" alt=""><span><b>Nouvelle course</b>2,1 km</span><em>Accepter</em></div>
+      <div class="steps-head" id="stepsHead">
+        <p class="label light">Comment ça marche</p>
+        <h2>Quatre étapes,<br>zéro détour.</h2>
+      </div>
+      <img class="steps-mark" id="stepsMark" src="img/logo-blanc.png" alt="">
+      <div class="cards" id="cards">
+        <article class="card"><span class="n">01</span><h3>Dites où va le colis</h3><p>Le point de départ, l'adresse d'arrivée, et c'est tout.</p></article>
+        <article class="card"><span class="n">02</span><h3>Voyez le prix tout de suite</h3><p>Le tarif s'affiche avant de valider la course.</p></article>
+        <article class="card"><span class="n">03</span><h3>Un livreur vient le chercher</h3><p>Il reçoit la course sur MUA-TUM Pro et vient à votre porte.</p></article>
+        <article class="card"><span class="n">04</span><h3>Suivez-le jusqu'à la remise</h3><p>Sur la carte, en direct, jusqu'à la porte d'arrivée.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Le trajet&nbsp;: le livreur avance avec le défilement -->
+  <section class="s-route" id="trajet">
+    <div class="sticky">
+      <div class="route-head">
+        <p class="label">En route</p>
+        <h2>De votre porte<br>à la sienne</h2>
+      </div>
+      <svg class="road road-wide" viewBox="0 0 1600 640" aria-hidden="true">
+        <path class="road-bed" d="M170 470 C 360 470, 400 250, 640 270 S 940 500, 1110 400 S 1330 230, 1440 240"/>
+        <path class="road-line" d="M170 470 C 360 470, 400 250, 640 270 S 940 500, 1110 400 S 1330 230, 1440 240"/>
+        <path class="road-trail" d="M170 470 C 360 470, 400 250, 640 270 S 940 500, 1110 400 S 1330 230, 1440 240"/>
+      </svg>
+      <svg class="road road-tall" viewBox="0 0 600 1000" aria-hidden="true">
+        <path class="road-bed" d="M110 120 C 110 300, 500 250, 480 440 S 100 560, 130 720 S 480 800, 490 900"/>
+        <path class="road-line" d="M110 120 C 110 300, 500 250, 480 440 S 100 560, 130 720 S 480 800, 490 900"/>
+        <path class="road-trail" d="M110 120 C 110 300, 500 250, 480 440 S 100 560, 130 720 S 480 800, 490 900"/>
+      </svg>
+      <div class="pin pin-a" id="pinA"><i></i><span><b>Départ</b>Votre porte</span></div>
+      <div class="pin pin-b" id="pinB"><i><img src="img/symbole.png" alt=""></i><span><b>Arrivée</b>La sienne</span></div>
+      <div class="route-rider" id="routeRider" data-rider="right"></div>
+      <div class="eta" id="eta"><span id="etaLabel">Colis récupéré</span><b id="etaTime">Arrivée dans 15 min</b><i><em id="etaBar"></em></i></div>
+    </div>
+  </section>
+
+  <!-- 6. Ce que vous pouvez envoyer -->
+  <section class="s-types" id="envoyer">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Ce que vous pouvez envoyer</p>
+        <h2>Petit ou grand,<br>on s'en charge</h2>
+      </div>
+      <ul class="types">
+        <li class="ty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 22h14M18 29h14M18 36h9"/></svg><b>Documents</b><span>Contrats, dossiers, courriers urgents.</span></li>
+        <li class="ty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16l16-8 16 8v18l-16 8-16-8z"/><path d="M8 16l16 8 16-8M24 24v18"/></svg><b>Petits colis</b><span>Cadeaux, téléphones, accessoires.</span></li>
+        <li class="ty"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="14" width="34" height="26" rx="3"/><path d="M7 22h34M20 14v8M28 14v8"/></svg><b>Colis moyens</b><span>Cartons qui tiennent sur une moto.</span></li>
+        <li class="ty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-3 24H13z"/><path d="M18 16a6 6 0 0 1 12 0"/></svg><b>Commandes de boutique</b><span>Vos ventes en ligne livrées à vos clients.</span></li>
+      </ul>
+      <p class="note">Liste indicative, les règles exactes seront dans l'app.</p>
+    </div>
+  </section>
+
+  <!-- 7. Pour qui&nbsp;: carrousel 3D -->
+  <section class="s-list" id="envois">
+    <div class="sticky">
+      <div class="list-head">
+        <h2>Pour tous vos envois</h2>
+        <p>Un cadeau, un document, une commande de votre boutique&nbsp;: chaque envoi a son histoire.</p>
+      </div>
+      <div class="ring-wrap"><div class="ring" id="ring">
+        <figure class="slide"><img src="img/cliente.jpg" alt="Cliente souriante qui reçoit un colis"><figcaption><b>Particuliers</b><span>Cadeaux, documents, affaires de famille</span></figcaption></figure>
+        <figure class="slide"><img src="img/vendeuse.jpg" alt="Commerçante qui tient une pile de cartons"><figcaption><b>Commerçants en ligne</b><span>Livrez vos clients, plusieurs colis à la fois</span></figcaption></figure>
+        <figure class="slide"><img src="img/livreur_scooter.jpg" alt="Livreur sur son scooter, sac de livraison aux couleurs MUA-TUM"><figcaption><b>Livreurs partenaires</b><span>Des courses près de chez vous avec MUA-TUM Pro</span></figcaption></figure>
+        <figure class="slide"><img src="img/douala_moto.jpg" alt="Moto chargée dans une rue de Douala"><figcaption><b>Partout en ville</b><span>De quartier à quartier, porte à porte</span></figcaption></figure>
+        <figure class="slide"><img src="img/livreur-app.jpg" alt="Livreur qui regarde une nouvelle course sur son téléphone"><figcaption><b>Envois urgents</b><span>Un livreur part dès que vous validez</span></figcaption></figure>
+      </div></div>
+      <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 8. Devenir livreur -->
+  <section class="s-pro" id="devenir-livreur">
+    <div class="wrap pro-grid">
+      <div class="pro-copy">
+        <p class="label light">MUA-TUM Pro</p>
+        <h2>Vous avez une moto&nbsp;?<br>Devenez livreur.</h2>
+        <p>Recevez des courses près de chez vous, suivez le trajet jusqu'à la porte et retrouvez vos courses du jour dans l'app MUA-TUM Pro.</p>
+        <ol class="pro-steps">
+          <li><b>01</b><span>Installez MUA-TUM Pro dès sa sortie</span></li>
+          <li><b>02</b><span>Créez votre profil de livreur</span></li>
+          <li><b>03</b><span>Passez en ligne et acceptez vos premières courses</span></li>
+        </ol>
+      </div>
+      <div class="pro-scene" aria-hidden="true">
+        <div class="pro-bg"></div>
+        <div class="pro-ground"></div>
+        <div class="pro-rider" data-rider="left"></div>
+        <div class="pro-chip"><img src="img/icone-pro.png" alt=""><span><b>Vous êtes en ligne</b>MUA-TUM Pro</span></div>
+        <div class="pro-chip pro-chip-b"><span><b>Nouvelle course</b>2,1 km</span><em>Accepter</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Questions fréquentes -->
+  <section class="s-faq" id="faq">
+    <div class="wrap faq-grid">
+      <div class="sec-head">
+        <p class="label">Questions fréquentes</p>
+        <h2>Bon à savoir</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Quand sortent les apps&nbsp;?</summary><p>Le lancement de MUA-TUM et de MUA-TUM Pro est prévu en février 2027.</p></details>
+        <details><summary>Comment je connais le prix&nbsp;?</summary><p>Le tarif s'affiche dans l'app avant que vous validiez la course. Vous savez ce que vous payez avant d'envoyer.</p></details>
+        <details><summary>Comment je sais qui transporte mon colis&nbsp;?</summary><p>Le livreur est identifié dans l'app&nbsp;: vous voyez son nom et sa photo avant qu'il arrive à votre porte.</p></details>
+        <details><summary>Je peux suivre mon colis&nbsp;?</summary><p>Oui, sur la carte et en direct, du départ jusqu'à la remise.</p></details>
+        <details><summary>Comment je paie&nbsp;?</summary><p>Depuis votre téléphone, dans l'app. Les moyens de paiement acceptés seront précisés au lancement.</p></details>
+        <details><summary>Je veux devenir livreur, je fais comment&nbsp;?</summary><p>Installez MUA-TUM Pro à sa sortie, créez votre profil de livreur, puis passez en ligne pour recevoir des courses.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Lancement -->
+  <section class="s-end" id="lancement">
+    <div class="wave">
+      <svg class="wave-shape" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 200 0, 400 0, 600 22 S 1000 50, 1200 10 L 1200 370 C 1000 400, 800 400, 600 380 S 200 350, 0 392 Z"/></svg>
+      <div class="wave-in">
+        <div>
+          <p class="label">Bientôt disponible</p>
+          <h2>Vos colis, sans détour.</h2>
+          <p>Lancement des apps MUA-TUM et MUA-TUM Pro prévu en février 2027.</p>
+        </div>
+        <div class="wave-icons"><img src="img/icone-client.png" alt="Icône MUA-TUM"><img src="img/icone-pro.png" alt="Icône MUA-TUM Pro"></div>
+      </div>
+    </div>
+    <p class="end-word" id="endWord" aria-hidden="true">MUA-TUM</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="#accueil"><img src="img/logo-blanc.png" alt="MUA-TUM"></a>
+    <nav aria-label="Pied de page"><a href="#apps">Les deux apps</a><a href="#etapes">Comment ça marche</a><a href="#trajet">Le trajet</a><a href="#envoyer">Ce qu'on envoie</a><a href="#devenir-livreur">Devenir livreur</a><a href="#faq">Questions</a><a href="#lancement">Lancement</a></nav>
+  </div>
+  <p class="credits">Photos libres de Pexels&nbsp;: RDNE Stock project, Kindel Media, Hanna Pad, Aymar Ngahan, Heather Green (texture du carton), retouchées aux couleurs MUA-TUM. Polices Anton et Inter Tight (licence OFL). Textes provisoires.</p>
+  <p class="copy">© 2026 MUA-TUM</p>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/story.js"></script>
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>
